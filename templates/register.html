@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Enskri pou Fèt {{ party.name }}{% endblock %}
+
+{% block content %}
+<h1>Enskri pou {{ party.name }}</h1>
+<form method="post">
+    <div class="mb-3">
+        <label for="first_name" class="form-label">Non</label>
+        <input type="text" class="form-control" id="first_name" name="first_name" required>
+    </div>
+    <div class="mb-3">
+        <label for="last_name" class="form-label">Siyati</label>
+        <input type="text" class="form-control" id="last_name" name="last_name" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Chwazi yon Manje</label>
+        {% for food in party.foods.split(',') %}
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="food_choice" id="food_{{ loop.index }}" value="{{ food }}" required>
+            <label class="form-check-label" for="food_{{ loop.index }}">
+                {{ food }}
+            </label>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Chwazi yon Bwa</label>
+        {% for drink in party.drinks.split(',') %}
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="drink_choice" id="drink_{{ loop.index }}" value="{{ drink }}" required>
+            <label class="form-check-label" for="drink_{{ loop.index }}">
+                {{ drink }}
+            </label>
+        </div>
+        {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">Soumèt</button>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Kreye Fèt{% endblock %}
+
+{% block content %}
+<h1>Kreye yon Nouvo Fèt</h1>
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="name" class="form-label">Non Fèt</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="date" class="form-label">Dat Evènman</label>
+        <input type="date" class="form-control" id="date" name="date" required>
+    </div>
+    <div class="mb-3">
+        <label for="photo" class="form-label">Foto Antèt Fèt</label>
+        <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Lis 3 Bwa Disponib</label>
+        {% for i in range(1, 4) %}
+        <input type="text" class="form-control mb-2" name="drinks" placeholder="Bwa {{ i }}" required>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Lis 3 Manje Disponib</label>
+        {% for i in range(1, 4) %}
+        <input type="text" class="form-control mb-2" name="foods" placeholder="Manje {{ i }}" required>
+        {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-success">Kreye Fèt</button>
+</form>
+{% endblock %}

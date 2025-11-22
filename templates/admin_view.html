@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Lis Fèt - Admin{% endblock %}
+
+{% block content %}
+<h1>Lis Tout Fèt</h1>
+<div class="mb-3">
+    <a href="{{ url_for('admin_create') }}" class="btn btn-primary">Kreye Nouvo Fèt</a>
+</div>
+<div class="row">
+    {% for party in parties %}
+    <div class="col-md-4">
+        <div class="card party-card">
+            {% if party.photo %}
+            <img src="{{ url_for('static', filename='uploads/' + party.photo) }}" class="card-img-top party-photo" alt="Foto Fèt">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ party.name }}</h5>
+                <p class="card-text">{{ party.date }}</p>
+                <a href="{{ url_for('admin_participants', party_id=party.id) }}" class="btn btn-info">Wè Patisipan</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

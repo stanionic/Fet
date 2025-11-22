@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ party.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        {% if party.photo %}
+        <img src="{{ url_for('static', filename='uploads/' + party.photo) }}" class="img-fluid mb-3" alt="Foto Fèt">
+        {% endif %}
+        <h1>{{ party.name }}</h1>
+        <p class="lead">Dat: {{ party.date }}</p>
+        <h3>Bwa Disponib:</h3>
+        <ul>
+            {% for drink in party.drinks.split(',') %}
+            <li>{{ drink }}</li>
+            {% endfor %}
+        </ul>
+        <h3>Manje Disponib:</h3>
+        <ul>
+            {% for food in party.foods.split(',') %}
+            <li>{{ food }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Konfime Patisipasyon</h5>
+                <a href="{{ url_for('register', party_id=party.id) }}" class="btn btn-success btn-lg">Enskri</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

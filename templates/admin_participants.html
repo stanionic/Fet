@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Patisipan pou {{ party.name }}{% endblock %}
+
+{% block content %}
+<h1>Patisipan pou {{ party.name }}</h1>
+<a href="{{ url_for('download_participants', party_id=party.id) }}" class="btn btn-success mb-3">Telechaje Lis Patisipan</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Non</th>
+            <th>Siyati</th>
+            <th>Manje Chwazi</th>
+            <th>Bwason Chwazi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in participants %}
+        <tr>
+            <td>{{ p.first_name }}</td>
+            <td>{{ p.last_name }}</td>
+            <td>{{ p.food_choice }}</td>
+            <td>{{ p.drink_choice }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

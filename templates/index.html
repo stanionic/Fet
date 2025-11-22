@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Lis Fèt{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Lis Fèt Disponib</h1>
+<div class="row">
+    {% for party in parties %}
+    <div class="col-md-4">
+        <div class="card party-card">
+            {% if party.photo %}
+            <img src="{{ url_for('static', filename='uploads/' + party.photo) }}" class="card-img-top party-photo" alt="Foto Fèt">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ party.name }}</h5>
+                <p class="card-text">{{ party.date }}</p>
+                <a href="{{ url_for('party_detail', party_id=party.id) }}" class="btn btn-primary">Wè Detay</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
